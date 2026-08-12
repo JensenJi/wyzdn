@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="bg-[#eaf3fa] border-t border-gray-200 mt-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-          {/* 左侧栏 - 品牌信息（更宽，突出口号） */}
+          {/* 左侧栏 - 品牌信息 */}
           <div className="md:col-span-5 space-y-3">
             <h3 className="text-lg font-bold text-gray-800">我要找到你</h3>
             <p className="text-xs text-gray-400">www.wyzdn.com</p>
@@ -18,7 +18,7 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* 中间栏 - 导航链接（与顶部导航一致） */}
+          {/* 中间栏 - 导航链接 */}
           <div className="md:col-span-3 md:col-start-6 space-y-3">
             <h3 className="text-lg font-bold text-gray-800">导航链接</h3>
             <ul className="space-y-2">

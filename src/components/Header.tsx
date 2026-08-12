@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Menu, X, Search, Shield } from "lucide-react";
-import { isAdmin } from "@/api";
+import { isAdmin as checkIsAdmin } from "@/api";
 
 const navLinks = [
   { path: "/", label: "全国数据" },
@@ -30,7 +30,7 @@ export default function Header() {
   }, [location.pathname]);
 
   useEffect(() => {
-    setAdmin(isAdmin());
+    setAdmin(checkIsAdmin());
   }, [location.pathname]);
 
   const isActive = (path: string) => location.pathname === path;
@@ -45,7 +45,7 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-[#eaf3fa]/95 shadow-sm backdrop-blur" : "bg-[#eaf3fa]/80"
+        scrolled ? "bg-[#eaf3fa] shadow-sm" : "bg-[#eaf3fa]"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -57,7 +57,7 @@ export default function Header() {
 </svg>
             <div className="leading-tight">
               <div className="text-base sm:text-lg font-bold text-gray-800 -mb-0.5">我要找到你</div>
-              <div className="text-[10px] sm:text-xs text-gray-400">https://www.wyzdn.com</div>
+              <div className="text-[10px] sm:text-xs text-gray-400">www.wyzdn.com</div>
             </div>
           </Link>
 
@@ -68,7 +68,7 @@ export default function Header() {
                 to={link.path}
                 className={`text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive(link.path)
-                    ? "text-[var(--primary-color)]"
+                    ? "text-[#DC143C]"
                     : "text-gray-600 hover:text-gray-800"
                 }`}
               >
@@ -80,7 +80,7 @@ export default function Header() {
                 to="/admin"
                 className={`text-sm font-medium transition-colors whitespace-nowrap flex items-center gap-1 ${
                   isActive("/admin")
-                    ? "text-[var(--primary-color)]"
+                    ? "text-[#DC143C]"
                     : "text-gray-600 hover:text-gray-800"
                 }`}
               >
@@ -96,7 +96,7 @@ export default function Header() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleSearch}
                 placeholder="输入编号/姓名/电话全国查询"
-                className="w-72 pl-8 pr-3 py-1.5 text-sm border border-gray-300 rounded-full bg-white/70 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent placeholder-gray-400"
+                className="w-72 pl-8 pr-3 py-1.5 text-sm border border-gray-300 rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-[#DC143C] focus:border-transparent placeholder-gray-400"
               />
             </div>
           </nav>
@@ -119,7 +119,7 @@ export default function Header() {
                 to={link.path}
                 className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive(link.path)
-                    ? "text-[var(--primary-color)] bg-red-50"
+                    ? "text-[#DC143C] bg-red-50"
                     : "text-gray-600 hover:text-gray-800 hover:bg-white/50"
                 }`}
               >
@@ -131,7 +131,7 @@ export default function Header() {
                 to="/admin"
                 className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
                   isActive("/admin")
-                    ? "text-[var(--primary-color)] bg-red-50"
+                    ? "text-[#DC143C] bg-red-50"
                     : "text-gray-600 hover:text-gray-800 hover:bg-white/50"
                 }`}
               >
@@ -147,7 +147,7 @@ export default function Header() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleSearch}
                 placeholder="输入编号/姓名/电话全国查询"
-                className="w-full pl-10 pr-3 py-2 text-sm border border-gray-300 rounded-full bg-white/70 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent placeholder-gray-400"
+                className="w-full pl-10 pr-3 py-2 text-sm border border-gray-300 rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-[#DC143C] focus:border-transparent placeholder-gray-400"
               />
             </div>
           </div>

@@ -1,0 +1,28 @@
+name = "wyzdn"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wyzdn-db"
+database_id = "28cf40dd-7e32-47d2-9914-3b939eb0c6b2"
+
+[[kv_namespaces]]
+binding = "USERS"
+id = "4f9d80b69b1f4a3a963066798b2ea129"
+
+[[kv_namespaces]]
+binding = "PERSONS"
+id = "65a4cc6837374678949e15419770cd9c"
+
+[[kv_namespaces]]
+binding = "STATS"
+id = "9dcba35228dd464c84c2ab3f6558caaa"
+
+[[kv_namespaces]]
+binding = "VISITORS"
+id = "b78a12f5236748808e10bb5dc765cd74"
+
+[vars]
+ADMIN_EMAIL = "jensenji@sohu.com"
+JWT_SECRET = "wyzdn-secret-2026-jensenji"

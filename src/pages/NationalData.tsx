@@ -324,17 +324,17 @@ export default function NationalData() {
               onProvinceClick={handleProvinceClick}
               onCityClick={handleCityClick}
             />
-            {/* Floating stats cards */}
-            <div className="absolute top-2 left-2 right-2 z-20 flex gap-2 pointer-events-none">
+            {/* Floating stats cards - 缩小一半，单行居中，不遮挡地图 */}
+            <div className="absolute top-1 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-1 pointer-events-none">
               {stats.map((item) => (
-                <div key={item.label} className="flex-1 bg-white/90 backdrop-blur-sm rounded-lg shadow-sm border border-gray-200/80 px-3 py-2 flex items-center gap-2 pointer-events-auto">
-                  <div className={`w-7 h-7 rounded-md ${item.bg} flex items-center justify-center flex-shrink-0`}>
-                    <item.icon className={`w-3.5 h-3.5 ${item.color}`} />
-                  </div>
-                  <div className="leading-tight">
-                    <p className="text-lg font-bold text-gray-800">{item.value.toLocaleString()}</p>
-                    <p className="text-xs text-gray-500">{item.label}</p>
-                  </div>
+                <div
+                  key={item.label}
+                  
+                  className={`bg-[#eaf3fa] rounded px-1 py-0.5 flex items-center gap-0.5 pointer-events-auto ${item.label === "当前新增" ? "cursor-pointer hover:shadow-sm active:scale-95 transition-all" : ""}`}
+                >
+                  <item.icon className={`w-2.5 h-2.5 ${item.color} flex-shrink-0`} />
+                  <span className="text-xs font-bold text-gray-800">{item.value.toLocaleString()}</span>
+                  <span className="text-[9px] text-gray-500">{item.label}</span>
                 </div>
               ))}
             </div>

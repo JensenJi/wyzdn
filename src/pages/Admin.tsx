@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, ClipboardCheck, Users, BarChart3, Settings, LogOut, Search,
@@ -8,8 +8,15 @@ import * as echarts from "echarts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ChangePassword from "@/components/ChangePassword";
-import { api, getCurrentUser, isAdmin, isSuperAdmin, ROLE_LABELS, logout, PROVINCES } from "@/api";
+import { api, getCurrentUser, isAdmin, isSuperAdmin, ROLE_LABELS, logout } from "@/api";
 import type { MissingPerson, VisitStats } from "@/types";
+
+const PROVINCES = [
+  "北京","天津","上海","重庆","河北","山西","辽宁","吉林","黑龙江",
+  "江苏","浙江","安徽","福建","江西","山东","河南","湖北","湖南",
+  "广东","海南","四川","贵州","云南","陕西","甘肃","青海","台湾",
+  "内蒙古","广西","西藏","宁夏","新疆",
+];
 
 type Tab = "dashboard" | "review" | "messages" | "users" | "my" | "account";
 
@@ -437,6 +444,13 @@ export default function Admin() {
               {item.label} {(item as any).count > 0 && `(${(item as any).count})`}
             </button>
           ))}
+          <button
+            onClick={() => { logout(); navigate("/"); }}
+            className="flex-shrink-0 py-3 px-3 text-sm font-medium text-red-500 whitespace-nowrap flex items-center gap-1"
+          >
+            <LogOut size={14} />
+            退出
+          </button>
         </div>
 
         {/* Main */}

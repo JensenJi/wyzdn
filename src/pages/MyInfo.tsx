@@ -36,6 +36,7 @@ export default function MyInfo() {
     if (confirm("确定要退出登录吗？")) {
       logout();
       setUser(null);
+      navigate("/");
     }
   };
 

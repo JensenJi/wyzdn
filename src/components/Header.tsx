@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Menu, X, Search, Shield } from "lucide-react";
-import { isAdmin } from "@/api";
+import { Menu, X, Search, Shield, LogIn, LogOut } from "lucide-react";
+import { isAdmin, getCurrentUser, logout } from "@/api";
 
 const navLinks = [
   { path: "/", label: "全国数据" },
@@ -32,6 +32,13 @@ export default function Header() {
   useEffect(() => {
     setAdminVisible(isAdmin());
   }, [location.pathname]);
+
+  const handleLogout = () => {
+    logout();
+    setAdminVisible(false);
+    navigate("/");
+    window.location.reload();
+  };
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -88,6 +95,25 @@ export default function Header() {
                 管理后台
               </Link>
             )}
+            {getCurrentUser() ? (
+              <button
+                onClick={handleLogout}
+                className="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors whitespace-nowrap flex items-center gap-1"
+              >
+                <LogOut size={14} />
+                退出
+              </button>
+            ) : (
+              <Link
+                to="/login"
+                className={`text-sm font-medium transition-colors whitespace-nowrap flex items-center gap-1 ${
+                  isActive("/login") ? "text-[var(--primary-color)]" : "text-gray-600 hover:text-gray-800"
+                }`}
+              >
+                <LogIn size={14} />
+                登录注册
+              </Link>
+            )}
             <div className="relative">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
               <input
@@ -137,6 +163,24 @@ export default function Header() {
               >
                 <Shield size={16} />
                 管理后台
+              </Link>
+            )}
+            {getCurrentUser() ? (
+              <button
+                onClick={handleLogout}
+                className="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-colors flex items-center gap-2"
+              >
+                <LogOut size={16} />
+                退出登录
+              </button>
+            ) : (
+              <Link
+                to="/login"
+                className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive("/login") ? "text-[var(--primary-color)] bg-red-50" : "text-gray-600 hover:text-gray-800 hover:bg-gray-50"
+                }`}
+              >
+                登录注册
               </Link>
             )}
             <div className="relative px-1 pt-1">

@@ -54,21 +54,21 @@ export default function Footer() {
           <div className="md:col-span-4 space-y-3">
             <h3 className="text-lg font-bold text-gray-800">联系我们</h3>
             <ul className="space-y-2">
-              <li className="flex items-center gap-2 text-sm text-gray-600">
+              <li className="flex items-center gap-2 text-sm text-gray-600 md:flex-row-reverse">
                 <Phone size={14} className="text-gray-400" />
                 <span>19206261356</span>
               </li>
-              <li className="flex items-center gap-2 text-sm text-gray-600">
+              <li className="flex items-center gap-2 text-sm text-gray-600 md:flex-row-reverse">
                 <Mail size={14} className="text-gray-400" />
                 <span>admin@wyzdn.com</span>
               </li>
-              <li className="flex items-center gap-2 text-sm text-gray-600">
+              <li className="flex items-center gap-2 text-sm text-gray-600 md:flex-row-reverse">
                 <MapPin size={14} className="text-gray-400" />
                 <span>山东济宁</span>
               </li>
             </ul>
             <h3 className="text-lg font-bold text-gray-800 pt-2">友情链接</h3>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 md:items-end">
               <a
                 href="https://www.jensenji.cn"
                 target="_blank"

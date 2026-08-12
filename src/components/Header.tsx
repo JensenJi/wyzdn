@@ -1,14 +1,14 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Menu, X, Search, Shield } from "lucide-react";
-import { isAdmin as checkIsAdmin } from "@/api";
+import { isAdmin } from "@/api";
 
 const navLinks = [
   { path: "/", label: "全国数据" },
   { path: "/this-month", label: "当前新增" },
   { path: "/history", label: "历史数据" },
   { path: "/publish", label: "信息发布" },
-  { path: "/my", label: "我的信息" },
+  { path: "/login", label: "登录注册" },
 ];
 
 export default function Header() {
@@ -17,7 +17,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [admin, setAdmin] = useState(false);
+  const [adminVisible, setAdminVisible] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -30,7 +30,7 @@ export default function Header() {
   }, [location.pathname]);
 
   useEffect(() => {
-    setAdmin(checkIsAdmin());
+    setAdminVisible(isAdmin());
   }, [location.pathname]);
 
   const isActive = (path: string) => location.pathname === path;
@@ -57,7 +57,7 @@ export default function Header() {
 </svg>
             <div className="leading-tight">
               <div className="text-base sm:text-lg font-bold text-gray-800 -mb-0.5">我要找到你</div>
-              <div className="text-[10px] sm:text-xs text-gray-400">www.wyzdn.com</div>
+              <div className="text-[10px] sm:text-xs text-gray-400">https://www.wyzdn.com</div>
             </div>
           </Link>
 
@@ -68,19 +68,19 @@ export default function Header() {
                 to={link.path}
                 className={`text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive(link.path)
-                    ? "text-[#DC143C]"
+                    ? "text-[var(--primary-color)]"
                     : "text-gray-600 hover:text-gray-800"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
-            {admin && (
+            {adminVisible && (
               <Link
                 to="/admin"
                 className={`text-sm font-medium transition-colors whitespace-nowrap flex items-center gap-1 ${
                   isActive("/admin")
-                    ? "text-[#DC143C]"
+                    ? "text-[var(--primary-color)]"
                     : "text-gray-600 hover:text-gray-800"
                 }`}
               >
@@ -96,7 +96,7 @@ export default function Header() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleSearch}
                 placeholder="输入编号/姓名/电话全国查询"
-                className="w-72 pl-8 pr-3 py-1.5 text-sm border border-gray-300 rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-[#DC143C] focus:border-transparent placeholder-gray-400"
+                className="w-72 pl-8 pr-3 py-1.5 text-sm border border-gray-300 rounded-full bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent placeholder-gray-400"
               />
             </div>
           </nav>
@@ -119,20 +119,20 @@ export default function Header() {
                 to={link.path}
                 className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive(link.path)
-                    ? "text-[#DC143C] bg-red-50"
-                    : "text-gray-600 hover:text-gray-800 hover:bg-white/50"
+                    ? "text-[var(--primary-color)] bg-red-50"
+                    : "text-gray-600 hover:text-gray-800 hover:bg-gray-50"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
-            {admin && (
+            {adminVisible && (
               <Link
                 to="/admin"
                 className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
                   isActive("/admin")
-                    ? "text-[#DC143C] bg-red-50"
-                    : "text-gray-600 hover:text-gray-800 hover:bg-white/50"
+                    ? "text-[var(--primary-color)] bg-red-50"
+                    : "text-gray-600 hover:text-gray-800 hover:bg-gray-50"
                 }`}
               >
                 <Shield size={16} />
@@ -147,7 +147,7 @@ export default function Header() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleSearch}
                 placeholder="输入编号/姓名/电话全国查询"
-                className="w-full pl-10 pr-3 py-2 text-sm border border-gray-300 rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-[#DC143C] focus:border-transparent placeholder-gray-400"
+                className="w-full pl-10 pr-3 py-2 text-sm border border-gray-300 rounded-full bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent placeholder-gray-400"
               />
             </div>
           </div>

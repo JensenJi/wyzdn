@@ -28,11 +28,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/" className="text-sm text-gray-600 hover:text-[#DC143C] transition-colors">
-                  全国数据
-                </Link>
-              </li>
-              <li>
                 <Link to="/this-month" className="text-sm text-gray-600 hover:text-[#DC143C] transition-colors">
                   当前新增
                 </Link>
@@ -48,8 +43,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/my" className="text-sm text-gray-600 hover:text-[#DC143C] transition-colors">
-                  我的信息
+                <Link to="/login" className="text-sm text-gray-600 hover:text-[#DC143C] transition-colors">
+                  登录注册
                 </Link>
               </li>
             </ul>
@@ -96,7 +91,7 @@ export default function Footer() {
       </div>
 
       {/* 底部版权栏 */}
-      <div className="border-t border-gray-200/50 py-4">
+      <div className="border-t border-gray-100 py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-xs text-gray-400">
             &copy; {new Date().getFullYear()} 我要找到你 版权所有
